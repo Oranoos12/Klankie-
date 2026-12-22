@@ -1,0 +1,9 @@
+# Zelfde regeleindes op Windows, macOS en Linux
+* text=auto
+*.png binary
+*.jpg binary
+*.webp binary
+*.wav binary
+*.ttf binary
+*.riv binary
+*.pdf binary

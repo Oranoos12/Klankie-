@@ -27,7 +27,7 @@ dependencies:
   flutter_riverpod: ^3.5.0
   # Navigatie met adressen (routes), terugpijl en een naam-regel (redirect).
   go_router: ^18.2.0
-  material_ui: ^1.13.0
+  material_ui: ^1.14.0
 
 dev_dependencies:
   flutter_test:

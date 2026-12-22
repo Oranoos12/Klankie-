@@ -42,7 +42,7 @@ jobs:
 
       # Het coverage-rapport (lcov.info) om te downloaden bij de run.
       - name: Coverage bewaren
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: coverage
           path: coverage/lcov.info

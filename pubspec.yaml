@@ -1,0 +1,62 @@
+name: klankie
+description: "Klankie: kleuters leren letters en klanken schrijven."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Sterren en naam bewaren op het toestel (lokale opslag).
+  shared_preferences: ^2.5.6
+  # Letters, woorden en vragen voorlezen.
+  flutter_tts: ^4.2.5
+  # Vragen van "Waar is dat?" laden van het internet (webservice).
+  http: ^1.7.0
+  # Het bewegende muisje (animatie).
+  rive: ^0.14.11
+  # Ingesproken letters en klanken afspelen (WAV) op het letterscherm.
+  audioplayers: ^6.8.1
+  # SHA-256: controleren dat de vragen van het internet niet veranderd zijn.
+  crypto: ^3.0.8
+  # State management en dependency injection (providers en Notifiers).
+  flutter_riverpod: ^3.5.0
+  # Navigatie met adressen (routes), terugpijl en een naam-regel (redirect).
+  go_router: ^18.2.0
+  material_ui: ^1.13.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  mocktail: ^1.0.5
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/data/
+    - assets/images/
+    - assets/images/waar/
+    - assets/images/woorden/
+    - assets/images/hond/
+    - assets/rive/
+    - assets/audio/letters/
+    - assets/audio/klanken/
+
+  fonts:
+    # Schoolschrift zoals de kinderen het op school leren.
+    - family: Schoolschrift
+      fonts:
+        - asset: assets/fonts/Schoolschrift.ttf
+    # Fonts uit de mockup (Google Fonts, OFL-licentie).
+    - family: Baloo2
+      fonts:
+        - asset: assets/fonts/Baloo2.ttf
+    - family: Nunito
+      fonts:
+        - asset: assets/fonts/Nunito.ttf

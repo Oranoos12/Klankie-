@@ -1,0 +1,48 @@
+# Controleert bij elke push en pull request of de app nog in orde is:
+# opmaak, analyse (lint) en alle tests.
+name: Flutter CI
+
+on:
+  push:
+  pull_request:
+
+# Alleen lezen: deze workflow verandert niets aan de repo.
+permissions:
+  contents: read
+
+# Een nieuwe push stopt de oude run op dezelfde branch.
+concurrency:
+  group: flutter-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.3
+          cache: true
+
+      - name: Packages ophalen
+        run: flutter pub get
+
+      - name: Opmaak controleren
+        run: dart format --output=none --set-exit-if-changed lib test
+
+      - name: Analyse (lint)
+        run: flutter analyze
+
+      - name: Tests met coverage
+        run: flutter test --coverage
+
+      # Het coverage-rapport (lcov.info) om te downloaden bij de run.
+      - name: Coverage bewaren
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: coverage/lcov.info

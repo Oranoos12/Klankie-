@@ -18,7 +18,7 @@ dependencies:
   # Vragen van "Waar is dat?" laden van het internet (webservice).
   http: ^1.7.0
   # Het bewegende muisje (animatie).
-  rive: ^0.14.11
+  rive: ^0.15.0
   # Ingesproken letters en klanken afspelen (WAV) op het letterscherm.
   audioplayers: ^6.8.1
   # SHA-256: controleren dat de vragen van het internet niet veranderd zijn.
